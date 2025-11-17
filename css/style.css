@@ -1,0 +1,176 @@
+@import url("css/reset.css");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* GERAL */
+body {
+  font-family: "Arial", sans-serif; /* Fonte sem serifa clara */
+  margin: 0;
+  padding: 20px;
+  background-color: #f0f0f0; /* Fundo claro para contraste */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+main {
+  background-color: #fff;
+  border: 4px solid #000; /* Borda grossa preta */
+  box-shadow: 10px 10px 0px #ffd700; /* Sombra deslocada amarela */
+  padding: 30px;
+  width: 90%; /* Ocupa 90% da tela em dispositivos móveis/tablets */
+  max-width: 800px; /* Mas trava em 800px em telas grandes */
+}
+
+h1 {
+  font-size: 2.5em;
+  color: #000;
+  text-align: center;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* FORMULÁRIO */
+.container-form_cep {
+  margin-bottom: 40px;
+}
+
+#cep-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+label {
+  font-weight: bold;
+  color: #333;
+  font-size: 1.1em;
+}
+
+#cep-input {
+  padding: 12px 15px;
+  border: 3px solid #000;
+  box-shadow: 5px 5px 0px #00ffff; /* Sombra ciano */
+  font-size: 1.1em;
+  background-color: #f9f9f9;
+  outline: none; /* Remove o outline padrão ao focar */
+}
+
+#cep-input:focus {
+  border-color: #ff00ff; /* Borda magenta ao focar */
+}
+
+#btn-buscar {
+  padding: 12px 20px;
+  background-color: #000;
+  color: #fff;
+  border: 3px solid #000;
+  box-shadow: 5px 5px 0px #ff00ff; /* Sombra magenta */
+  font-size: 1.2em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.1s ease-in-out; /* Transição para o hover */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#btn-buscar:hover {
+  background-color: #ffd700; /* Fundo amarelo ao hover */
+  color: #000;
+  box-shadow: 3px 3px 0px #ff00ff; /* Sombra menor ao hover */
+}
+
+/* MENSAGEM DE ERRO */
+.msg-erro {
+  color: #ff0000; /* Vermelho forte para erro */
+  font-weight: bold;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 1em;
+  border: 2px solid #ff0000;
+  padding: 8px;
+  background-color: #ffe0e0;
+  box-shadow: 3px 3px 0px #000;
+}
+
+/* RESULTADOS DA TABELA */
+.container-result_cep {
+  margin-top: 30px;
+  width: 100%;
+  overflow-x: auto; /* A MÁGICA: Cria scroll horizontal se necessário */
+  border: 3px solid #000; /* Movemos a borda para o container para ficar bonito com o scroll */
+  box-shadow: 8px 8px 0px #00ffff;
+}
+
+.find-result {
+  width: 100%;
+  border-collapse: collapse; /* Bordas da tabela juntas */
+  min-width: 600px; /* Força a tabela a ter um tamanho mínimo legível (vai ativar o scroll em telas pequenas) */
+}
+
+.find-result th,
+.find-result td {
+  border: 2px solid #000; /* Bordas internas */
+  padding: 12px;
+  text-align: left;
+  font-size: 1em;
+  color: #333;
+}
+
+.find-result thead th {
+  background-color: #ffd700; /* Cabeçalho amarelo */
+  color: #000;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.find-result tbody tr:nth-child(odd) {
+  background-color: #f9f9f9; /* Linhas alternadas */
+}
+
+.find-result tbody tr:nth-child(even) {
+  background-color: #eee;
+}
+
+/* Adicionando um pouco de responsividade */
+@media (max-width: 768px) {
+  main {
+    padding: 20px;
+  }
+  h1 {
+    font-size: 1.8em;
+  }
+  .find-result,
+  .find-result tbody,
+  .find-result tr,
+  .find-result td {
+    display: block;
+    width: 100%;
+  }
+  .find-result thead {
+    display: none;
+  }
+  .find-result td {
+    position: relative;
+    padding-left: 50%;
+    text-align: right;
+  }
+  .find-result td::before {
+    content: attr(data-th);
+    position: absolute;
+    left: 0;
+    width: 45%;
+    padding-left: 15px;
+    font-weight: bold;
+    text-align: left;
+    color: #000;
+    background-color: #ffd700;
+  }
+}
