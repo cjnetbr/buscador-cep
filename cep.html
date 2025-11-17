@@ -1,50 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Buscador CEP</title>
-  </head>
-  <body>
-    <main>
-      <section class="container-form_cep">
-        <h1>Buscador de CEP</h1>
-        <form id="cep-form">
-          <label for="cep-input">Digite o CEP:</label>
-          <input type="text" id="cep-input" name="cep" required />
-          <button type="submit" id="btn-buscar">Buscar</button>
-        </form>
-      </section>
-      <section class="container-result_cep">
-        <div id="result">
-          <!-- Resultado do CEP será exibido aqui -->
-          <table class="find-result">
-            <caption hidden="true">
-              Resultado da Busca por Endereço ou CEP
-            </caption>
-            <thead>
-              <tr>
-                <th data-th="Logradouro/Nome">Logradouro/Nome</th>
-                <th data-th="Bairro/Distrito">Bairro/Distrito</th>
-                <th data-th="Localidade/UF">Localidade/UF</th>
-                <th data-th="CEP">CEP</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-th="Logradouro/Nome" id="logradouro">
-                  Rua Mirtes Leal Carvalho
-                </td>
-                <td data-th="Bairro/Distrito" id="bairro">Centro (Manilha)</td>
-                <td data-th="Localidade/UF" id="cidade-estado">Itaboraí/RJ</td>
-                <td data-th="CEP" id="cep">24855-188</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
 
-      <script src="./js/cep.js"></script>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscador CEP</title>
+</head>
+
+<body>
+  <main>
+    <section class="container-form_cep">
+      <h1>Buscador de CEP</h1>
+      <form id="cep-form">
+        <label for="cep-input">Digite o CEP:</label>
+        <input type="text" id="cep-input" name="cep" required />
+        <button type="submit" id="btn-buscar">Buscar</button>
+      </form>
+      <div class="container-msg_erro">
+        <p class="msg-erro"></p>
+      </div>
+    </section>
+    <section class="container-result_cep">
+      <div id="result">
+        <!-- Resultado do CEP será exibido aqui -->
+        <table class="find-result">
+          <caption hidden="true">
+            Resultado da Busca por Endereço ou CEP
+          </caption>
+          <thead>
+            <tr>
+              <th data-th="Logradouro/Nome">Logradouro/Nome</th>
+              <th data-th="Bairro/Distrito">Bairro/Distrito</th>
+              <th data-th="Localidade">Localidade</th>
+              <th data-th="Estado">Estado</th>
+              <th data-th="UF">UF</th>
+              <th data-th="CEP">CEP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-th="Logradouro/Nome" id="logradouro"></td>
+              <td data-th="Bairro/Distrito" id="bairro"></td>
+              <td data-th="Localidade" id="localidade"></td>
+              <td data-th="Estado" id="estado"></td>
+              <td data-th="UF" id="uf"></td>
+              <td data-th="CEP" id="cep"></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </section>
+
+    <script src="./js/cep.js"></script>
+  </main>
+</body>
+
 </html>
